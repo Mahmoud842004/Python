@@ -1,47 +1,32 @@
-# import urllib.request
-# import json
-
-# # Step 1: Get the URL from the user
-# url = input("Enter location: ")
-# print('Retrieving ',url);
-# uh = urllib.request.urlopen(url)
-# data = uh.read().decode();
-
-# info = json.loads(data);
-
-# sum = 0;
-# print('User count: ', len(info["comments"]))
-# for comment in info["comments"]:
-#     sum = sum + comment['count'];
-
-# print('Sum: ', sum)
-
 import urllib.request
+import urllib.parse
 import json
 
-# Get the URL from the user
-url = input("Enter location: ")
+serviceurl = 'https://py4e-data.dr-chuck.net/opengeo?'
 
-# Retrieve the data
-print("Retrieving", url)
+# Get the location from the user
+address = input('Enter location: ').strip()
+
+# Create the parameters
+params = dict()
+params['q'] = address
+
+# Construct the URL
+url = serviceurl + urllib.parse.urlencode(params)
+
+print('Retrieving', url)
+
+# Retrieve the JSON data
 uh = urllib.request.urlopen(url)
 data = uh.read().decode()
 
-print("Retrieved", len(data), "characters")
+print('Retrieved', len(data), 'characters')
 
-# Parse JSON data
+# Parse the JSON data
 info = json.loads(data)
 
-# Extract the comments list
-comments = info["comments"]
+# Extract the plus code
+plus_code = info['features'][0]['properties']['plus_code']
 
-# Calculate the sum
-total = 0
-
-for comment in comments:
-    number = comment["count"]
-    total = total + number
-
-# Display the results
-print("Count:", len(comments))
-print("Sum:", total)
+# Display the result
+print('Plus code', plus_code)
