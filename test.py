@@ -1,33 +1,47 @@
+# import urllib.request
+# import json
+
+# # Step 1: Get the URL from the user
+# url = input("Enter location: ")
+# print('Retrieving ',url);
+# uh = urllib.request.urlopen(url)
+# data = uh.read().decode();
+
+# info = json.loads(data);
+
+# sum = 0;
+# print('User count: ', len(info["comments"]))
+# for comment in info["comments"]:
+#     sum = sum + comment['count'];
+
+# print('Sum: ', sum)
+
 import urllib.request
-from bs4 import BeautifulSoup
+import json
 
-url = 'http://py4e-data.dr-chuck.net/comments_42.html';
-html = urllib.request.urlopen(url).read();
-soup = BeautifulSoup(html, 'html.parser');
+# Get the URL from the user
+url = input("Enter location: ")
 
-count = 0;
-total = 0;
-largest = None;
-smallest = None;
-average = 0;
-tags = soup('span');
-print('tags:', tags);
+# Retrieve the data
+print("Retrieving", url)
+uh = urllib.request.urlopen(url)
+data = uh.read().decode()
 
-for tag in tags:
-    print('Tag:',tag);
-    print('Contents:', tag.contents[0]);
-    count += 1;
-    total += int(tag.contents[0]);
-    if largest is None or int(tag.contents[0]) > largest:
-        largest = int(tag.contents[0]);
-    if smallest is None or int(tag.contents[0]) < smallest:
-        smallest = int(tag.contents[0]);
+print("Retrieved", len(data), "characters")
 
+# Parse JSON data
+info = json.loads(data)
 
-average = total / count if count > 0 else 0;
+# Extract the comments list
+comments = info["comments"]
 
-# print('Count:', count);
-# print('Sum:', total);
-# print('Largest:', largest);
-# print('Smallest:', smallest);
-# print('Average:', average);
+# Calculate the sum
+total = 0
+
+for comment in comments:
+    number = comment["count"]
+    total = total + number
+
+# Display the results
+print("Count:", len(comments))
+print("Sum:", total)
